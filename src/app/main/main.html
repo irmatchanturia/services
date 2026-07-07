@@ -1,0 +1,25 @@
+<div class="products-container">
+  @for (item of allProducts; track $index) {
+    <div class="product-card">
+      <img [src]="item.featuredImage" alt="" />
+      <p>{{ item.name }}</p>
+      <p>{{ item.address }}</p>
+      <p>{{ item.city }}</p>
+    </div>
+  }
+</div>
+
+<p>hellllloooo</p>
+
+<div class="rooms">
+  @for (item of allRoom; track $index) {
+    <div class="room-card">
+      <p>{{ item.available }}</p>
+      <p>{{ item.pricePerNight }}</p>
+      <p>{{ item.maximumGuests }}</p>
+      <img [src]="item.images" alt="" />
+    </div>
+  }
+</div>
+
+<p>hello</p>
