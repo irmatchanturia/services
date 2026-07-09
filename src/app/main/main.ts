@@ -10,19 +10,21 @@ import { Services } from '../services';
 })
 export class Main implements OnInit {
   public allProducts: any;
-  public allRoom: any;
-  public http: any = inject(Services);
+  public allRoom: any[] = [];
+  public http = inject(Services);
 
   allProduct() {
     this.http.getAllProducts().subscribe((data: any) => (this.allProducts = data));
   }
 
-  allRooms() {
-    this.http.getAllRooms().subscribe((data: any) => (this.allRoom = data));
+  getRooms(id: number) {
+    this.http.getAllRooms(id).subscribe((data: any) => {
+      this.allRoom = data.rooms;
+    });
   }
 
   ngOnInit(): void {
     this.allProduct();
-    this.allRooms();
+
   }
 }
